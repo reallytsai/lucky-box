@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Royal Theater • Kids Magic Lottery</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Fredoka & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cinzel"', 'serif'],
+                        kid: ['"Fredoka"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        crimson: {
+                            950: '#1a0205',
+                            900: '#38040a',
+                            800: '#5e0812',
+                            700: '#850c1a',
+                            600: '#a81122',
+                        },
+                        gold: {
+                            100: '#fbf5d4',
+                            200: '#f5e49c',
+                            300: '#edd066',
+                            400: '#e3b836',
+                            500: '#c9971c',
+                            600: '#9e7112',
+                            700: '#734f0c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(26, 2, 5, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #e3b836, #9e7112);
+            border-radius: 9999px;
+        }
+
+        /* Theater Velvet Red Curtains */
+        .velvet-curtain-left {
+            background: 
+                radial-gradient(ellipse at 100% 50%, rgba(0,0,0,0) 20%, rgba(15,0,2,0.85) 100%),
+                repeating-linear-gradient(
+                    90deg,
+                    #38040a 0px,
+                    #6b0915 18px,
+                    #8f0e1e 32px,
+                    #4a050d 48px,
+                    #260206 64px
+                );
+            box-shadow: 15px 0 40px rgba(0, 0, 0, 0.9);
+        }
+
+        .velvet-curtain-right {
+            background: 
+                radial-gradient(ellipse at 0% 50%, rgba(0,0,0,0) 20%, rgba(15,0,2,0.85) 100%),
+                repeating-linear-gradient(
+                    -90deg,
+                    #38040a 0px,
+                    #6b0915 18px,
+                    #8f0e1e 32px,
+                    #4a050d 48px,
+                    #260206 64px
+                );
+            box-shadow: -15px 0 40px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Top Valance */
+        .valance-swags {
+            background: 
+                radial-gradient(circle at 50% 0%, rgba(255, 215, 100, 0.15), transparent 70%),
+                repeating-linear-gradient(
+                    90deg,
+                    #2e0308 0px,
+                    #6e0916 25px,
+                    #45040c 50px
+                );
+            border-bottom: 3px solid #d4af37;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+        }
+
+        /* Stage Spotlight */
+        .stage-spotlight {
+            background: 
+                radial-gradient(circle at 50% 30%, rgba(255, 223, 128, 0.25) 0%, rgba(180, 30, 45, 0.14) 45%, rgba(15, 2, 4, 0.96) 85%),
+                linear-gradient(180deg, #240307 0%, #120103 100%);
+        }
+
+        /* Stage Floor */
+        .stage-floor {
+            background: linear-gradient(180deg, rgba(45, 8, 12, 0.3) 0%, rgba(120, 75, 20, 0.25) 40%, rgba(15, 2, 4, 0.95) 100%);
+            border-top: 1px solid rgba(227, 184, 54, 0.35);
+        }
+
+        /* Metallic Gold Text */
+        .gold-text-gradient {
+            background: linear-gradient(180deg, #fff6d6 0%, #edd066 45%, #b8860b 85%, #f5e49c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+        }
+
+        /* Ornate Gold Frame */
+        .ornate-gold-border {
+            border: 2px solid transparent;
+            background: 
+                linear-gradient(145deg, rgba(42, 5, 10, 0.92), rgba(20, 2, 5, 0.96)) padding-box,
+                linear-gradient(135deg, #fbf5d4 0%, #c9971c 35%, #734f0c 50%, #e3b836 80%, #fbf5d4 100%) border-box;
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.85),
+                inset 0 0 25px rgba(227, 184, 54, 0.15);
+        }
+
+        /* Royal Gold Button */
+        .btn-royal-gold {
+            background: linear-gradient(180deg, #f7e396 0%, #d4af37 45%, #9e7112 95%, #c9971c 100%);
+            border: 1px solid #fff3c4;
+            color: #240307;
+            box-shadow: 
+                0 6px 20px rgba(212, 175, 55, 0.45),
+                inset 0 1px 1px rgba(255, 255, 255, 0.8);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-royal-gold:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 
+                0 10px 28px rgba(245, 212, 95, 0.65),
+                inset 0 1px 2px rgba(255, 255, 255, 0.95);
+            filter: brightness(1.06);
+        }
+        .btn-royal-gold:active:not(:disabled) {
+            transform: translateY(1px) scale(0.98);
+        }
+        .btn-royal-gold:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            filter: grayscale(0.4);
+        }
+
+        /* Winner Card Reveal */
+        @keyframes cardReveal {
+            0% {
+                opacity: 0;
+                transform: perspective(800px) rotateY(90deg) scale(0.7);
+            }
+            60% {
+                opacity: 1;
+                transform: perspective(800px) rotateY(-10deg) scale(1.06);
+            }
+            100% {
+                opacity: 1;
+                transform: perspective(800px) rotateY(0deg) scale(1);
+            }
+        }
+        .animate-card-reveal {
+            animation: cardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Touch Interaction Zone */
+        #interactive-stage-canvas {
+            touch-action: none; /* Prevent scrolling while dragging hand on touchscreens */
+            cursor: grab;
+        }
+        #interactive-stage-canvas:active {
+            cursor: grabbing;
+        }
+    </style>
+</head>
+<body class="bg-crimson-950 text-gold-100 font-sans antialiased selection:bg-gold-500 selection:text-crimson-950 overflow-x-hidden min-h-screen flex flex-col">
+
+    <!-- Fullscreen Gold Dust & Confetti FX Canvas -->
+    <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+    <!-- Top Theater Valance & Gold Fringe -->
+    <header class="relative z-30 w-full select-none">
+        <div class="valance-swags h-12 sm:h-16 w-full relative flex items-center justify-between px-4 sm:px-8">
+            <!-- Brand / Title -->
+            <div class="flex items-center gap-2.5">
+                <svg class="w-7 h-7 sm:w-8 sm:h-8 text-gold-300 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                </svg>
+                <div>
+                    <h1 class="font-serif font-black text-base sm:text-2xl tracking-wider gold-text-gradient">
+                        ROYAL THEATER • MAGIC PRIZE BOX
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Character Selector -->
+                <button onclick="cycleCharacterAvatar()" title="Switch Kid Character"
+                    class="p-2 sm:px-3.5 sm:py-1.5 rounded-full bg-crimson-900/90 border border-gold-400/70 text-gold-200 hover:bg-crimson-800 hover:border-gold-300 transition flex items-center gap-1.5 text-xs sm:text-sm font-kid font-semibold shadow-md cursor-pointer">
+                    <span id="header-char-icon">🐻</span>
+                    <span class="hidden sm:inline">Change Buddy</span>
+                </button>
+
+                <!-- Sound Toggle -->
+                <button id="btn-sound-toggle" onclick="toggleSound()" title="Toggle Sound"
+                    class="p-2 sm:px-3 sm:py-1.5 rounded-full bg-crimson-900/90 border border-gold-400/50 text-gold-200 hover:bg-crimson-800 hover:border-gold-300 transition flex items-center gap-1.5 text-xs sm:text-sm shadow-md cursor-pointer">
+                    <span id="sound-icon">🔊</span>
+                    <span class="hidden md:inline" id="sound-label">Sound On</span>
+                </button>
+
+                <!-- Reset Default Prizes -->
+                <button onclick="confirmResetDefaultPrizes()"
+                    class="p-2 sm:px-3.5 sm:py-1.5 rounded-full bg-crimson-900/90 border border-gold-400/70 text-gold-200 hover:bg-crimson-800 hover:border-gold-300 transition flex items-center gap-1.5 text-xs sm:text-sm font-medium shadow-md cursor-pointer">
+                    <span>🔄</span>
+                    <span class="hidden sm:inline">Reset Prizes</span>
+                </button>
+            </div>
+        </div>
+        <!-- Gold Fringe Decoration (SVG) -->
+        <div class="w-full h-3 overflow-hidden opacity-90 pointer-events-none">
+            <svg width="100%" height="12" preserveAspectRatio="none">
+                <defs>
+                    <pattern id="gold-fringe" width="12" height="12" patternUnits="userSpaceOnUse">
+                        <line x1="2" y1="0" x2="2" y2="10" stroke="#e3b836" stroke-width="1.5"/>
+                        <line x1="6" y1="0" x2="6" y2="12" stroke="#fbf5d4" stroke-width="1.5"/>
+                        <line x1="10" y1="0" x2="10" y2="9" stroke="#b8860b" stroke-width="1.5"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="12" fill="url(#gold-fringe)"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Main Stage Area (with Red Velvet Curtains) -->
+    <div class="relative flex-1 flex flex-col lg:flex-row stage-spotlight overflow-hidden">
+        
+        <!-- Left Red Curtain -->
+        <div class="fixed lg:absolute top-0 bottom-0 left-0 w-5 sm:w-12 lg:w-24 xl:w-32 velvet-curtain-left z-20 pointer-events-none flex flex-col justify-center">
+            <div class="hidden sm:block w-full h-4 bg-gradient-to-r from-gold-600 via-gold-200 to-gold-500 shadow-lg transform -rotate-6 translate-y-12 border-y border-gold-100/50"></div>
+        </div>
+
+        <!-- Right Red Curtain -->
+        <div class="fixed lg:absolute top-0 bottom-0 right-0 w-5 sm:w-12 lg:w-24 xl:w-32 velvet-curtain-right z-20 pointer-events-none flex flex-col justify-center">
+            <div class="hidden sm:block w-full h-4 bg-gradient-to-l from-gold-600 via-gold-200 to-gold-500 shadow-lg transform rotate-6 translate-y-12 border-y border-gold-100/50"></div>
+        </div>
+
+        <!-- Central Content Layout -->
+        <main class="relative z-10 flex-1 flex flex-col lg:flex-row max-w-7xl w-full mx-auto px-6 sm:px-14 lg:px-28 xl:px-36 py-4 gap-4">
+            
+            <!-- LEFT PANEL: Prizes & Odds Control -->
+            <aside class="w-full lg:w-80 xl:w-[340px] flex flex-col bg-crimson-950/85 backdrop-blur-md border border-gold-500/50 rounded-3xl p-4 shadow-2xl max-h-[540px] lg:max-h-[calc(100vh-110px)] order-2 lg:order-1">
+                <div class="flex items-center justify-between pb-3 border-b border-gold-500/30">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-lg">🎁</span>
+                        <h3 class="font-kid font-bold text-base sm:text-lg text-gold-200">Prizes & Win Odds</h3>
+                    </div>
+                    <!-- Direct Add Prize Button -->
+                    <button onclick="addNewPrizeItem()"
+                        class="px-3 py-1.5 rounded-full btn-royal-gold font-kid font-bold text-xs flex items-center gap-1 shadow-md cursor-pointer">
+                        <span>+ Add Prize</span>
+                    </button>
+                </div>
+
+                <!-- Stock Limit Toggle -->
+                <div class="flex items-center justify-between py-2.5 px-3 mt-2.5 rounded-xl bg-crimson-900/60 border border-gold-500/25 text-xs">
+                    <label class="flex items-center gap-2 cursor-pointer select-none text-gold-200">
+                        <input type="checkbox" id="use-stock-checkbox" onchange="toggleStockMode()" class="accent-gold-500 w-4 h-4 rounded cursor-pointer">
+                        <span>Limit Prize Stock</span>
+                    </label>
+                    <span id="total-prob-badge" class="text-gold-300 font-mono font-bold">Auto 100%</span>
+                </div>
+
+                <!-- Editable Prize List -->
+                <div id="prize-list-editor" class="flex-1 overflow-y-auto py-3 space-y-2.5 pr-1">
+                    <!-- Dynamic Prize Cards -->
+                </div>
+            </aside>
+
+            <!-- CENTER STAGE: Touch-Interactive Character & Magic Lottery Box -->
+            <section class="flex-1 flex flex-col items-center justify-between order-1 lg:order-2">
+                
+                <!-- Top Status & Quick Add Bar -->
+                <div class="w-full max-w-xl flex flex-wrap items-center justify-between gap-2 bg-crimson-950/80 backdrop-blur-md border border-gold-500/40 rounded-2xl px-4 py-2 shadow-xl">
+                    <div class="flex items-center gap-2 text-xs sm:text-sm text-gold-200">
+                        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Active Prizes: <strong id="active-prize-types" class="text-gold-300 font-bold text-base">0</strong></span>
+                    </div>
+
+                    <button onclick="addNewPrizeItem()"
+                        class="px-3 py-1 rounded-full bg-gold-500/20 hover:bg-gold-500/35 border border-gold-400/60 text-gold-200 text-xs font-kid font-bold transition flex items-center gap-1 cursor-pointer">
+                        <span>+ Quick Add Prize</span>
+                    </button>
+                </div>
+
+                <!-- Interactive Touch Stage Frame -->
+                <div class="w-full max-w-xl my-3 flex-1 flex flex-col justify-center">
+                    <div id="stage-frame" class="ornate-gold-border rounded-3xl p-4 sm:p-6 relative overflow-hidden flex flex-col items-center justify-between min-h-[380px] sm:min-h-[430px]">
+                        
+                        <!-- Corner Ornaments -->
+                        <svg class="absolute top-3 left-3 w-7 h-7 text-gold-400/70 pointer-events-none" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M2 16V4a2 2 0 012-2h12M2 8h6a2 2 0 012 2v6"/>
+                        </svg>
+                        <svg class="absolute top-3 right-3 w-7 h-7 text-gold-400/70 pointer-events-none transform rotate-90" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M2 16V4a2 2 0 012-2h12M2 8h6a2 2 0 012 2v6"/>
+                        </svg>
+                        <svg class="absolute bottom-3 left-3 w-7 h-7 text-gold-400/70 pointer-events-none transform -rotate-90" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M2 16V4a2 2 0 012-2h12M2 8h6a2 2 0 012 2v6"/>
+                        </svg>
+                        <svg class="absolute bottom-3 right-3 w-7 h-7 text-gold-400/70 pointer-events-none transform rotate-180" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M2 16V4a2 2 0 012-2h12M2 8h6a2 2 0 012 2v6"/>
+                        </svg>
+
+                        <!-- Stage Instruction Banner -->
+                        <div class="text-center z-10 pointer-events-none">
+                            <h2 id="stage-guide-title" class="font-kid font-bold text-xl sm:text-2xl text-gold-200 tracking-wide drop-shadow">
+                                ✋ Drag the Hand Into the Magic Box!
+                            </h2>
+                            <p id="stage-guide-subtitle" class="text-xs sm:text-sm text-gold-300/80 mt-0.5">
+                                Touch & slide the cute paw inside the box, wiggle it, then release to pull out a prize!
+                            </p>
+                        </div>
+
+                        <!-- Interactive Character & Lottery Box Canvas -->
+                        <div id="canvas-wrapper" class="relative w-full flex-1 flex items-center justify-center my-2 min-h-[260px]">
+                            <canvas id="interactive-stage-canvas" class="w-full h-full rounded-2xl"></canvas>
+
+                            <!-- Winner Overlay Card (Appears when pulled out!) -->
+                            <div id="winner-reveal-overlay" class="hidden absolute inset-0 bg-crimson-950/85 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center p-4 z-20">
+                                <div id="winner-card-slot" class="w-full flex justify-center"></div>
+                                <button onclick="resetStageForNextKid()"
+                                    class="mt-5 px-7 py-3 rounded-full btn-royal-gold font-kid font-bold text-lg tracking-wide shadow-xl cursor-pointer flex items-center gap-2">
+                                    <span>🎉 Next Kid's Turn!</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Quick Accessibility / Fallback Trigger -->
+                        <div class="w-full flex items-center justify-between gap-2 pt-1 z-10 text-xs text-gold-200/75">
+                            <div class="flex items-center gap-1.5">
+                                <span>Buddy:</span>
+                                <button onclick="cycleCharacterAvatar()" class="px-2.5 py-1 rounded-full bg-crimson-900 border border-gold-500/40 text-gold-200 font-kid hover:bg-crimson-800 transition cursor-pointer">
+                                    <span id="stage-buddy-label">🐻 Teddy Bear</span>
+                                </button>
+                            </div>
+                            <button id="btn-auto-reach" onclick="triggerAutoReachAnimation()"
+                                class="px-3.5 py-1.5 rounded-full bg-gold-500/20 hover:bg-gold-500/35 border border-gold-400/60 text-gold-200 font-kid font-semibold transition cursor-pointer">
+                                ✨ Tap to Auto-Reach
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: Winners Log -->
+            <aside class="w-full lg:w-72 xl:w-80 flex flex-col bg-crimson-950/85 backdrop-blur-md border border-gold-500/40 rounded-3xl p-4 shadow-2xl max-h-[440px] lg:max-h-[calc(100vh-110px)] order-3">
+                <div class="flex items-center justify-between pb-3 border-b border-gold-500/30">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-lg">🏆</span>
+                        <h3 class="font-kid font-bold text-base sm:text-lg text-gold-200">Winners Board</h3>
+                        <span id="total-draws-badge" class="text-xs bg-gold-500/20 text-gold-300 border border-gold-400/40 px-2 py-0.5 rounded-full">0</span>
+                    </div>
+                    <button onclick="clearHistoryLog()" title="Clear History"
+                        class="px-2.5 py-1 rounded-lg bg-crimson-800/80 hover:bg-crimson-700 border border-red-400/40 text-red-200 text-xs font-medium transition cursor-pointer">
+                        Clear
+                    </button>
+                </div>
+
+                <!-- History List -->
+                <div id="history-list" class="flex-1 overflow-y-auto py-3 space-y-2.5 pr-1">
+                    <div id="empty-history-msg" class="text-center text-gold-200/40 text-sm py-12 font-kid">
+                        No prizes drawn yet.<br>Drag the hand into the box!
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Stage Floor Trim -->
+    <div class="stage-floor h-4 w-full z-20 pointer-events-none"></div>
+
+    <!-- Custom Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Confirm Reset Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="ornate-gold-border rounded-2xl max-w-sm w-full p-6 text-center space-y-5">
+            <div class="text-3xl">🎪</div>
+            <h3 class="font-kid font-bold text-xl text-gold-200">Reset Default Kids Prizes?</h3>
+            <p class="text-sm text-gold-100/80">This will restore the 5 default classroom prizes and refill their stock.</p>
+            <div class="flex gap-3 justify-center pt-2">
+                <button onclick="closeConfirmModal()" class="px-5 py-2 rounded-xl bg-crimson-900 border border-gold-500/40 text-gold-200 hover:bg-crimson-800 text-sm font-medium transition cursor-pointer">
+                    Cancel
+                </button>
+                <button onclick="executeResetDefaultPrizes()" class="px-5 py-2 rounded-xl btn-royal-gold text-sm font-bold transition shadow-lg cursor-pointer">
+                    Yes, Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ==========================================
+         * 1. STATE & KIDS DEFAULT PRIZES (ENGLISH)
+         * ==========================================
+         */
+        const EMOJI_PRESETS = ['🌟', '🍬', '✏️', '🎟️', '👏', '🧸', '🎨', '📚', '🍦', '🏆', '🎈', '👑'];
+
+        const CHARACTER_BUDDIES = [
+            { id: 'bear', name: 'Teddy Bear', emoji: '🐻', furColor: '#c68642', pawPad: '#ffcad4', sleeveColor: '#2563eb' },
+            { id: 'bunny', name: 'Fluffy Bunny', emoji: '🐰', furColor: '#f8fafc', pawPad: '#f472b6', sleeveColor: '#ec4899' },
+            { id: 'astronaut', name: 'Space Kid', emoji: '🧑‍🚀', furColor: '#ffffff', pawPad: '#38bdf8', sleeveColor: '#f97316' },
+            { id: 'dino', name: 'Dino Pal', emoji: '🦖', furColor: '#4ade80', pawPad: '#fef08a', sleeveColor: '#7c3aed' }
+        ];
+
+        const DEFAULT_KID_PRIZES = [
+            { id: 'kp1', icon: '🎟️', name: 'No-Homework Pass', weight: 5, stock: 2 },
+            { id: 'kp2', icon: '🌟', name: '+3 ClassDojo Points', weight: 15, stock: 5 },
+            { id: 'kp3', icon: '🍬', name: 'Yummy Mystery Candy', weight: 25, stock: 15 },
+            { id: 'kp4', icon: '✏️', name: 'Cute Animal Eraser', weight: 25, stock: 10 },
+            { id: 'kp5', icon: '👏', name: 'Super Class Applause', weight: 30, stock: 99 }
+        ];
+
+        let state = {
+            prizes: JSON.parse(JSON.stringify(DEFAULT_KID_PRIZES)),
+            useStockLimit: false,
+            isDrawing: false,
+            soundEnabled: true,
+            buddyIndex: 0,
+            history: []
+        };
+
+        /**
+         * ==========================================
+         * 2. WEB AUDIO API SOUND ENGINE
+         * ==========================================
+         */
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Rustling / rummaging sound inside the box
+        function playRummageSound() {
+            if (!state.soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                const freq = 260 + Math.random() * 240;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.06);
+
+                gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.065);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.07);
+            } catch (e) {}
+        }
+
+        // Magic chime when hand enters the box
+        function playEnterBoxChime() {
+            if (!state.soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.15);
+
+                gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.19);
+            } catch (e) {}
+        }
+
+        // Grand Fanfare when prize is pulled out
+        function playFanfareSound() {
+            if (!state.soundEnabled) return;
+            try {
+                initAudio();
+                const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99];
+                notes.forEach((freq, idx) => {
+                    const startTime = audioCtx.currentTime + idx * 0.065;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
+                    osc.frequency.setValueAtTime(freq, startTime);
+
+                    gain.gain.setValueAtTime(0.001, startTime);
+                    gain.gain.linearRampToValueAtTime(0.22, startTime + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, startTime + 1.4);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(startTime);
+                    osc.stop(startTime + 1.45);
+                });
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+            document.getElementById('sound-label').textContent = state.soundEnabled ? 'Sound On' : 'Muted';
+            if (state.soundEnabled) playEnterBoxChime();
+        }
+
+        /**
+         * ==========================================
+         * 3. INTERACTIVE TOUCH CHARACTER & MAGIC BOX ENGINE
+         * ==========================================
+         */
+        const stageCanvas = document.getElementById('interactive-stage-canvas');
+        const sCtx = stageCanvas.getContext('2d');
+
+        // Interactive Hand & Box State
+        const handSim = {
+            // Normalized coordinates (0..1) relative to canvas size
+            restX: 0.22,
+            restY: 0.42,
+            x: 0.22,
+            y: 0.42,
+            isDragging: false,
+            isInsideBox: false,
+            rummageProgress: 0, // 0 to 100
+            lastRummageX: 0,
+            lastRummageY: 0,
+            lastSoundTime: 0,
+            boxShakeX: 0,
+            boxShakeY: 0,
+            autoAnimating: false,
+            grabbedPrize: null,
+            pullOutProgress: 0 // 0 to 1 when pulling prize out
+        };
+
+        function resizeStageCanvas() {
+            const wrapper = document.getElementById('canvas-wrapper');
+            if (!wrapper) return;
+            const rect = wrapper.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            stageCanvas.width = rect.width * dpr;
+            stageCanvas.height = Math.max(260, rect.height) * dpr;
+            sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        window.addEventListener('resize', resizeStageCanvas);
+
+        // Helper to get box geometry in logical canvas pixels
+        function getStageLayout() {
+            const dpr = window.devicePixelRatio || 1;
+            const w = stageCanvas.width / dpr;
+            const h = stageCanvas.height / dpr;
+
+            // Character shoulder anchor on the left
+            const charX = w * 0.16;
+            const charY = h * 0.56;
+
+            // Magic Lottery Box on the center-right
+            const boxW = Math.min(210, w * 0.44);
+            const boxH = Math.min(145, h * 0.52);
+            const boxX = w * 0.64 - boxW / 2 + handSim.boxShakeX;
+            const boxY = h * 0.44 + handSim.boxShakeY;
+
+            // Opening hole on top of the box
+            const holeCenterX = boxX + boxW / 2;
+            const holeCenterY = boxY + 14;
+            const holeRx = boxW * 0.36;
+            const holeRy = 20;
+
+            return { w, h, charX, charY, boxX, boxY, boxW, boxH, holeCenterX, holeCenterY, holeRx, holeRy };
+        }
+
+        // Check if hand (px, py) is inside the box opening / interior
+        function checkHandInBox(px, py, layout) {
+            const dx = Math.abs(px - layout.holeCenterX);
+            const inHorizontal = dx < layout.holeRx * 1.15;
+            const inVertical = py > (layout.holeCenterY - 22) && py < (layout.boxY + layout.boxH * 0.85);
+            return inHorizontal && inVertical;
+        }
+
+        // Pointer / Touch Event Handlers
+        function getPointerPos(e) {
+            const rect = stageCanvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        function onStagePointerDown(e) {
+            if (state.isDrawing || handSim.autoAnimating) return;
+            const eligible = getEligiblePrizes();
+            if (eligible.length === 0) {
+                showToast('⚠️ No prizes available! Please add prizes or check stock.');
+                return;
+            }
+
+            initAudio();
+            const pos = getPointerPos(e);
+            const layout = getStageLayout();
+            const handPx = handSim.x * layout.w;
+            const handPy = handSim.y * layout.h;
+
+            // Generous touch hit radius (85px) for small kids' fingers, or tapping directly on the box
+            const distToHand = Math.hypot(pos.x - handPx, pos.y - handPy);
+            const distToBox = Math.hypot(pos.x - layout.holeCenterX, pos.y - (layout.boxY + layout.boxH / 2));
+
+            if (distToHand < 90 || distToBox < 110) {
+                handSim.isDragging = true;
+                handSim.x = Math.max(0.12, Math.min(0.88, pos.x / layout.w));
+                handSim.y = Math.max(0.12, Math.min(0.88, pos.y / layout.h));
+                updateHandInteraction(pos.x, pos.y, layout);
+            }
+        }
+
+        function onStagePointerMove(e) {
+            if (!handSim.isDragging || state.isDrawing) return;
+            e.preventDefault();
+            const pos = getPointerPos(e);
+            const layout = getStageLayout();
+
+            handSim.x = Math.max(0.12, Math.min(0.88, pos.x / layout.w));
+            handSim.y = Math.max(0.12, Math.min(0.88, pos.y / layout.h));
+
+            updateHandInteraction(pos.x, pos.y, layout);
+        }
+
+        function onStagePointerUp() {
+            if (!handSim.isDragging) return;
+            handSim.isDragging = false;
+
+            // If the kid put their hand inside the box and rummaged enough (or dipped in), pull out the prize!
+            if (handSim.isInsideBox || handSim.rummageProgress >= 35) {
+                executePullOutPrize();
+            } else {
+                // Spring back to rest position
+                handSim.isInsideBox = false;
+                handSim.rummageProgress = 0;
+                handSim.boxShakeX = 0;
+                handSim.boxShakeY = 0;
+                smoothReturnHandToRest();
+            }
+        }
+
+        function updateHandInteraction(px, py, layout) {
+            const wasInside = handSim.isInsideBox;
+            const nowInside = checkHandInBox(px, py, layout);
+            handSim.isInsideBox = nowInside;
+
+            if (nowInside && !wasInside) {
+                playEnterBoxChime();
+                handSim.lastRummageX = px;
+                handSim.lastRummageY = py;
+                handSim.rummageProgress = Math.max(handSim.rummageProgress, 40);
+                document.getElementById('stage-guide-title').textContent = '✨ Wiggle Inside & Release to Grab!';
+            }
+
+            if (nowInside) {
+                const moveDist = Math.hypot(px - handSim.lastRummageX, py - handSim.lastRummageY);
+                if (moveDist > 6) {
+                    handSim.rummageProgress = Math.min(100, handSim.rummageProgress + moveDist * 0.45);
+                    handSim.lastRummageX = px;
+                    handSim.lastRummageY = py;
+
+                    // Shake the magic box!
+                    handSim.boxShakeX = (Math.random() - 0.5) * 10;
+                    handSim.boxShakeY = (Math.random() - 0.5) * 6;
+
+                    const now = Date.now();
+                    if (now - handSim.lastSoundTime > 95) {
+                        playRummageSound();
+                        handSim.lastSoundTime = now;
+                    }
+                }
+            } else {
+                handSim.boxShakeX = 0;
+                handSim.boxShakeY = 0;
+                if (!state.isDrawing) {
+                    document.getElementById('stage-guide-title').textContent = '✋ Drag the Hand Into the Magic Box!';
+                }
+            }
+        }
+
+        function smoothReturnHandToRest() {
+            const step = () => {
+                if (handSim.isDragging || state.isDrawing) return;
+                handSim.x += (handSim.restX - handSim.x) * 0.18;
+                handSim.y += (handSim.restY - handSim.y) * 0.18;
+                if (Math.hypot(handSim.restX - handSim.x, handSim.restY - handSim.y) > 0.005) {
+                    requestAnimationFrame(step);
+                } else {
+                    handSim.x = handSim.restX;
+                    handSim.y = handSim.restY;
+                }
+            };
+            requestAnimationFrame(step);
+        }
+
+        // Auto-Reach animation for single-tap accessibility
+        function triggerAutoReachAnimation() {
+            if (state.isDrawing || handSim.autoAnimating || handSim.isDragging) return;
+            const eligible = getEligiblePrizes();
+            if (eligible.length === 0) {
+                showToast('⚠️ No prizes available! Please add prizes or check stock.');
+                return;
+            }
+
+            initAudio();
+            handSim.autoAnimating = true;
+            document.getElementById('btn-auto-reach').disabled = true;
+            document.getElementById('stage-guide-title').textContent = '🪄 Reaching into the Magic Box...';
+
+            let frame = 0;
+            const totalFrames = 55;
+
+            const animStep = () => {
+                frame++;
+                if (frame <= 20) {
+                    // Move hand into the box hole
+                    const t = frame / 20;
+                    handSim.x = handSim.restX + (0.64 - handSim.restX) * t;
+                    handSim.y = handSim.restY + (0.54 - handSim.restY) * t;
+                    if (frame === 16) {
+                        handSim.isInsideBox = true;
+                        playEnterBoxChime();
+                    }
+                } else if (frame <= 55) {
+                    // Wiggle inside box
+                    handSim.isInsideBox = true;
+                    handSim.rummageProgress = Math.min(100, ((frame - 20) / 35) * 100);
+                    handSim.x = 0.64 + Math.sin(frame * 0.7) * 0.04;
+                    handSim.y = 0.56 + Math.cos(frame * 0.9) * 0.03;
+                    handSim.boxShakeX = Math.sin(frame * 1.4) * 6;
+                    handSim.boxShakeY = Math.cos(frame * 1.7) * 4;
+                    if (frame % 6 === 0) playRummageSound();
+                }
+
+                if (frame < totalFrames) {
+                    requestAnimationFrame(animStep);
+                } else {
+                    handSim.autoAnimating = false;
+                    document.getElementById('btn-auto-reach').disabled = false;
+                    executePullOutPrize();
+                }
+            };
+            requestAnimationFrame(animStep);
+        }
+
+        // Pull out winning prize from the box!
+        function executePullOutPrize() {
+            const eligible = getEligiblePrizes();
+            if (eligible.length === 0) return;
+
+            state.isDrawing = true;
+            const winningPrize = pickWeightedPrize(eligible);
+            handSim.grabbedPrize = winningPrize;
+            handSim.pullOutProgress = 0;
+            document.getElementById('stage-guide-title').textContent = '🎊 Pulling Out Your Prize!';
+
+            let pullFrame = 0;
+            const maxPullFrames = 26;
+
+            const pullAnim = () => {
+                pullFrame++;
+                const t = pullFrame / maxPullFrames;
+                // Ease-out upward pull above the box
+                const ease = 1 - Math.pow(1 - t, 3);
+                handSim.pullOutProgress = ease;
+                handSim.x = 0.64 - ease * 0.14;
+                handSim.y = 0.56 - ease * 0.28;
+                handSim.boxShakeX = 0;
+                handSim.boxShakeY = 0;
+                if (pullFrame > 8) handSim.isInsideBox = false;
+
+                if (pullFrame < maxPullFrames) {
+                    requestAnimationFrame(pullAnim);
+                } else {
+                    revealWinnerModal(winningPrize);
+                }
+            };
+            requestAnimationFrame(pullAnim);
+        }
+
+        function revealWinnerModal(prize) {
+            if (state.useStockLimit && prize.stock > 0) {
+                prize.stock -= 1;
+            }
+
+            const overlay = document.getElementById('winner-reveal-overlay');
+            const slot = document.getElementById('winner-card-slot');
+
+            slot.innerHTML = `
+                <div class="animate-card-reveal opacity-0 relative px-7 py-5 rounded-3xl bg-gradient-to-b from-gold-100 via-gold-300 to-gold-500 text-crimson-950 border-4 border-white shadow-[0_12px_35px_rgba(227,184,54,0.75)] flex flex-col items-center justify-center min-w-[250px] max-w-sm">
+                    <span class="text-xs font-kid font-bold tracking-widest uppercase text-crimson-800 mb-1">🎉 YOU WON! 🎉</span>
+                    <div class="text-5xl sm:text-6xl my-2 drop-shadow">${prize.icon}</div>
+                    <div class="font-kid font-bold text-2xl sm:text-3xl tracking-wide text-center text-crimson-950">
+                        ${escapeHTML(prize.name)}
+                    </div>
+                </div>
+            `;
+
+            overlay.classList.remove('hidden');
+
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            const drawNumber = state.history.length + 1;
+
+            state.history.unshift({
+                id: Date.now(),
+                drawNumber: drawNumber,
+                icon: prize.icon,
+                prizeName: prize.name,
+                timestamp: timeStr
+            });
+
+            playFanfareSound();
+            triggerCelebrationConfetti();
+            renderAll();
+        }
+
+        function resetStageForNextKid() {
+            document.getElementById('winner-reveal-overlay').classList.add('hidden');
+            state.isDrawing = false;
+            handSim.isDragging = false;
+            handSim.isInsideBox = false;
+            handSim.rummageProgress = 0;
+            handSim.grabbedPrize = null;
+            handSim.pullOutProgress = 0;
+            handSim.x = handSim.restX;
+            handSim.y = handSim.restY;
+            document.getElementById('stage-guide-title').textContent = '✋ Drag the Hand Into the Magic Box!';
+        }
+
+        // Attach pointer/touch listeners to canvas
+        stageCanvas.addEventListener('mousedown', onStagePointerDown);
+        window.addEventListener('mousemove', onStagePointerMove);
+        window.addEventListener('mouseup', onStagePointerUp);
+
+        stageCanvas.addEventListener('touchstart', onStagePointerDown, { passive: false });
+        window.addEventListener('touchmove', onStagePointerMove, { passive: false });
+        window.addEventListener('touchend', onStagePointerUp);
+
+        /**
+         * Render Interactive Character, Arm, Magic Lottery Box, and Floating Stars
+         */
+        function renderInteractiveStage(time) {
+            const layout = getStageLayout();
+            const { w, h, charX, charY, boxX, boxY, boxW, boxH, holeCenterX, holeCenterY, holeRx, holeRy } = layout;
+            const buddy = CHARACTER_BUDDIES[state.buddyIndex];
+
+            sCtx.clearRect(0, 0, w, h);
+
+            const handPx = handSim.x * w;
+            const handPy = handSim.y * h;
+
+            // 1. Draw Back Half of the Magic Box (Dark Velvet Interior)
+            sCtx.save();
+            // Back rim
+            sCtx.fillStyle = '#3b0710';
+            sCtx.beginPath();
+            sCtx.roundRect(boxX, boxY, boxW, boxH, 16);
+            sCtx.fill();
+
+            // Box Top Opening Hole (Dark inside)
+            sCtx.fillStyle = '#120103';
+            sCtx.beginPath();
+            sCtx.ellipse(holeCenterX, holeCenterY + 4, holeRx, holeRy, 0, 0, Math.PI * 2);
+            sCtx.fill();
+            sCtx.strokeStyle = '#e3b836';
+            sCtx.lineWidth = 3;
+            sCtx.stroke();
+            sCtx.restore();
+
+            // 2. Draw Cute Kid Character on the Left
+            sCtx.save();
+            const bobY = Math.sin(time * 0.004) * 4;
+            // Character Body / Shirt
+            sCtx.fillStyle = buddy.sleeveColor;
+            sCtx.beginPath();
+            sCtx.roundRect(charX - 36, charY + 18 + bobY, 72, 75, [28, 28, 12, 12]);
+            sCtx.fill();
+            sCtx.strokeStyle = '#fbf5d4';
+            sCtx.lineWidth = 2;
+            sCtx.stroke();
+
+            // Character Head (Emoji Avatar with Gold Halo)
+            sCtx.beginPath();
+            sCtx.arc(charX, charY - 18 + bobY, 38, 0, Math.PI * 2);
+            sCtx.fillStyle = 'rgba(255, 235, 160, 0.2)';
+            sCtx.fill();
+            sCtx.strokeStyle = '#e3b836';
+            sCtx.lineWidth = 2.5;
+            sCtx.stroke();
+
+            sCtx.font = '52px "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+            sCtx.textAlign = 'center';
+            sCtx.textBaseline = 'middle';
+            sCtx.fillText(buddy.emoji, charX, charY - 16 + bobY);
+            sCtx.restore();
+
+            // 3. Draw Flexible Arm Connecting Shoulder to Hand
+            sCtx.save();
+            const shoulderX = charX + 24;
+            const shoulderY = charY + 34 + bobY;
+            const ctrlX = (shoulderX + handPx) * 0.5;
+            const ctrlY = Math.min(shoulderY, handPy) - 35;
+
+            // Arm Outline
+            sCtx.lineCap = 'round';
+            sCtx.beginPath();
+            sCtx.moveTo(shoulderX, shoulderY);
+            sCtx.quadraticCurveTo(ctrlX, ctrlY, handPx, handPy);
+            sCtx.strokeStyle = '#240307';
+            sCtx.lineWidth = 26;
+            sCtx.stroke();
+
+            // Arm Fur / Sleeve Fill
+            sCtx.beginPath();
+            sCtx.moveTo(shoulderX, shoulderY);
+            sCtx.quadraticCurveTo(ctrlX, ctrlY, handPx, handPy);
+            sCtx.strokeStyle = buddy.furColor;
+            sCtx.lineWidth = 20;
+            sCtx.stroke();
+            sCtx.restore();
+
+            // 4. Draw Cute Hand / Paw
+            sCtx.save();
+            sCtx.translate(handPx, handPy);
+            const angle = Math.atan2(handPy - ctrlY, handPx - ctrlX);
+            sCtx.rotate(angle + Math.PI / 2);
+
+            // Pulse scale when waiting for kid to touch
+            const pulse = (!handSim.isDragging && !state.isDrawing && !handSim.autoAnimating)
+                ? 1 + Math.sin(time * 0.006) * 0.08
+                : 1.08;
+            sCtx.scale(pulse, pulse);
+
+            // Main Paw / Glove
+            sCtx.fillStyle = buddy.furColor;
+            sCtx.strokeStyle = '#240307';
+            sCtx.lineWidth = 3;
+            sCtx.beginPath();
+            sCtx.arc(0, 0, 22, 0, Math.PI * 2);
+            sCtx.fill();
+            sCtx.stroke();
+
+            // 4 Cute Toe Beans / Fingers
+            const toes = [
+                { x: -14, y: -17, r: 7 },
+                { x: -5, y: -22, r: 7.5 },
+                { x: 6, y: -22, r: 7.5 },
+                { x: 15, y: -16, r: 7 }
+            ];
+            toes.forEach(t => {
+                sCtx.beginPath();
+                sCtx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
+                sCtx.fillStyle = buddy.furColor;
+                sCtx.fill();
+                sCtx.stroke();
+            });
+
+            // Cute Center Pad
+            sCtx.beginPath();
+            sCtx.arc(0, 2, 10, 0, Math.PI * 2);
+            sCtx.fillStyle = buddy.pawPad;
+            sCtx.fill();
+
+            // If pulling out a prize, draw the golden mystery capsule / prize icon in hand!
+            if (handSim.grabbedPrize && handSim.pullOutProgress > 0.1) {
+                sCtx.rotate(-(angle + Math.PI / 2));
+                sCtx.beginPath();
+                sCtx.arc(0, -10, 24, 0, Math.PI * 2);
+                sCtx.fillStyle = '#fbf5d4';
+                sCtx.fill();
+                sCtx.strokeStyle = '#d4af37';
+                sCtx.lineWidth = 3;
+                sCtx.stroke();
+
+                sCtx.font = '28px sans-serif';
+                sCtx.textAlign = 'center';
+                sCtx.textBaseline = 'middle';
+                sCtx.fillText(handSim.grabbedPrize.icon, 0, -9);
+            }
+            sCtx.restore();
+
+            // 5. Draw Front Wall of the Magic Lottery Box (Masks the hand when inside!)
+            sCtx.save();
+            const frontTopY = holeCenterY + 6;
+            const frontHeight = (boxY + boxH) - frontTopY;
+
+            const boxGrad = sCtx.createLinearGradient(boxX, frontTopY, boxX + boxW, boxY + boxH);
+            boxGrad.addColorStop(0, '#8f0e1e');
+            boxGrad.addColorStop(0.5, '#5e0812');
+            boxGrad.addColorStop(1, '#38040a');
+
+            sCtx.fillStyle = boxGrad;
+            sCtx.beginPath();
+            sCtx.roundRect(boxX, frontTopY, boxW, frontHeight, [4, 4, 16, 16]);
+            sCtx.fill();
+
+            // Ornate Gold Border on Box Front
+            sCtx.strokeStyle = '#edd066';
+            sCtx.lineWidth = 3.5;
+            sCtx.stroke();
+
+            // Inner Gold Trim
+            sCtx.strokeStyle = 'rgba(251, 245, 212, 0.45)';
+            sCtx.lineWidth = 1.5;
+            sCtx.strokeRect(boxX + 8, frontTopY + 8, boxW - 16, frontHeight - 16);
+
+            // Question Mark / Magic Emblem on Box Front
+            sCtx.fillStyle = '#fbf5d4';
+            sCtx.font = 'bold 28px "Cinzel", serif';
+            sCtx.textAlign = 'center';
+            sCtx.textBaseline = 'middle';
+            sCtx.fillText('✨ LUCKY BOX ✨', boxX + boxW / 2, frontTopY + frontHeight * 0.48);
+
+            // Rummage Progress Bar inside Box Front when hand is inside
+            if (handSim.isInsideBox || handSim.rummageProgress > 0) {
+                const barW = boxW * 0.7;
+                const barH = 10;
+                const barX = boxX + (boxW - barW) / 2;
+                const barY = frontTopY + frontHeight * 0.76;
+
+                sCtx.fillStyle = 'rgba(0,0,0,0.6)';
+                sCtx.beginPath();
+                sCtx.roundRect(barX, barY, barW, barH, 5);
+                sCtx.fill();
+
+                sCtx.fillStyle = '#4ade80';
+                sCtx.beginPath();
+                sCtx.roundRect(barX, barY, barW * (handSim.rummageProgress / 100), barH, 5);
+                sCtx.fill();
+            }
+            sCtx.restore();
+
+            // 6. Floating Guide Arrow & "DRAG ME!" Bubble when idle
+            if (!handSim.isDragging && !state.isDrawing && !handSim.autoAnimating) {
+                sCtx.save();
+                const hintOffset = Math.sin(time * 0.005) * 8;
+                // Dotted trajectory arc from hand to box
+                sCtx.setLineDash([6, 6]);
+                sCtx.strokeStyle = 'rgba(251, 245, 212, 0.55)';
+                sCtx.lineWidth = 2.5;
+                sCtx.beginPath();
+                sCtx.moveTo(handPx + 24, handPy - 10);
+                sCtx.quadraticCurveTo((handPx + holeCenterX) / 2, holeCenterY - 55, holeCenterX, holeCenterY - 12 + hintOffset);
+                sCtx.stroke();
+                sCtx.setLineDash([]);
+
+                // "DRAG PAW" Pill under hand
+                sCtx.fillStyle = '#e3b836';
+                sCtx.beginPath();
+                sCtx.roundRect(handPx - 44, handPy + 30, 88, 22, 11);
+                sCtx.fill();
+                sCtx.fillStyle = '#240307';
+                sCtx.font = 'bold 11px "Fredoka", sans-serif';
+                sCtx.textAlign = 'center';
+                sCtx.textBaseline = 'middle';
+                sCtx.fillText('👆 DRAG ME!', handPx, handPy + 41);
+                sCtx.restore();
+            }
+
+            requestAnimationFrame(renderInteractiveStage);
+        }
+
+        function cycleCharacterAvatar() {
+            state.buddyIndex = (state.buddyIndex + 1) % CHARACTER_BUDDIES.length;
+            const buddy = CHARACTER_BUDDIES[state.buddyIndex];
+            document.getElementById('header-char-icon').textContent = buddy.emoji;
+            document.getElementById('stage-buddy-label').textContent = `${buddy.emoji} ${buddy.name}`;
+            playEnterBoxChime();
+        }
+
+        /**
+         * ==========================================
+         * 4. FULLSCREEN GOLD DUST & CONFETTI SYSTEM
+         * ==========================================
+         */
+        const fxCanvas = document.getElementById('fx-canvas');
+        const ctx = fxCanvas.getContext('2d');
+        let ambientParticles = [];
+        let confettiParticles = [];
+
+        function resizeFxCanvas() {
+            fxCanvas.width = window.innerWidth;
+            fxCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeFxCanvas);
+        resizeFxCanvas();
+
+        function initAmbientDust() {
+            ambientParticles = [];
+            const count = Math.min(45, Math.floor(window.innerWidth / 25));
+            for (let i = 0; i < count; i++) {
+                ambientParticles.push({
+                    x: Math.random() * fxCanvas.width,
+                    y: Math.random() * fxCanvas.height,
+                    radius: Math.random() * 2 + 0.6,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    vy: -Math.random() * 0.4 - 0.1,
+                    alpha: Math.random() * 0.6 + 0.2,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+        initAmbientDust();
+
+        function triggerCelebrationConfetti() {
+            const colors = ['#fbf5d4', '#edd066', '#e3b836', '#c9971c', '#ff4d6d', '#4ade80', '#ffffff'];
+            const originX = fxCanvas.width / 2;
+            const originY = fxCanvas.height * 0.42;
+
+            for (let i = 0; i < 130; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 14 + 4;
+                confettiParticles.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 4,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 12,
+                    gravity: 0.28,
+                    drag: 0.96,
+                    alpha: 1
+                });
+            }
+        }
+
+        function animateFxParticles() {
+            ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+            ambientParticles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.phase += 0.03;
+
+                if (p.y < -10) p.y = fxCanvas.height + 10;
+                if (p.x < -10) p.x = fxCanvas.width + 10;
+                if (p.x > fxCanvas.width + 10) p.x = -10;
+
+                const currentAlpha = p.alpha * (0.6 + 0.4 * Math.sin(p.phase));
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(245, 228, 156, ${currentAlpha})`;
+                ctx.fill();
+            });
+
+            for (let i = confettiParticles.length - 1; i >= 0; i--) {
+                const c = confettiParticles[i];
+                c.vx *= c.drag;
+                c.vy *= c.drag;
+                c.vy += c.gravity;
+                c.x += c.vx;
+                c.y += c.vy;
+                c.rotation += c.rotSpeed;
+                c.alpha -= 0.008;
+
+                if (c.alpha <= 0 || c.y > fxCanvas.height + 20) {
+                    confettiParticles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.translate(c.x, c.y);
+                ctx.rotate((c.rotation * Math.PI) / 180);
+                ctx.globalAlpha = Math.max(0, c.alpha);
+                ctx.fillStyle = c.color;
+                ctx.fillRect(-c.size / 2, -c.size / 4, c.size, c.size / 2);
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animateFxParticles);
+        }
+
+        /**
+         * ==========================================
+         * 5. WEIGHTED PRIZE SELECTION LOGIC
+         * ==========================================
+         */
+        function getEligiblePrizes() {
+            return state.prizes.filter(p => {
+                const hasWeight = Number(p.weight) > 0;
+                const hasStock = !state.useStockLimit || Number(p.stock) > 0;
+                return hasWeight && hasStock;
+            });
+        }
+
+        function pickWeightedPrize(eligibleList) {
+            const totalWeight = eligibleList.reduce((sum, p) => sum + Number(p.weight), 0);
+            let randomVal = Math.random() * totalWeight;
+            for (const prize of eligibleList) {
+                randomVal -= Number(prize.weight);
+                if (randomVal <= 0) {
+                    return prize;
+                }
+            }
+            return eligibleList[eligibleList.length - 1];
+        }
+
+        /**
+         * ==========================================
+         * 6. UI RENDERING (PRIZES & WINNERS BOARD)
+         * ==========================================
+         */
+        function renderAll() {
+            renderPrizeEditorList();
+            renderHistoryList();
+            document.getElementById('use-stock-checkbox').checked = state.useStockLimit;
+        }
+
+        function renderPrizeEditorList() {
+            const container = document.getElementById('prize-list-editor');
+            const eligible = getEligiblePrizes();
+            const totalWeight = eligible.reduce((sum, p) => sum + Math.max(0, Number(p.weight)), 0);
+
+            document.getElementById('active-prize-types').textContent = eligible.length;
+            document.getElementById('total-prob-badge').textContent = totalWeight > 0 ? 'Auto 100%' : 'Total 0%';
+
+            if (state.prizes.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-gold-200/50 text-sm">
+                        No prizes yet.<br>Click "+ Add Prize" above!
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.prizes.map((prize) => {
+                const isDepleted = state.useStockLimit && Number(prize.stock) <= 0;
+                const effectiveWeight = isDepleted ? 0 : Math.max(0, Number(prize.weight));
+                const actualPct = totalWeight > 0 ? ((effectiveWeight / totalWeight) * 100).toFixed(1) : '0.0';
+
+                return `
+                    <div class="p-3 rounded-2xl bg-crimson-900/75 border ${isDepleted ? 'border-red-500/30 opacity-60' : 'border-gold-500/40 hover:border-gold-400/80'} transition space-y-2">
+                        <div class="flex items-center gap-2">
+                            <button onclick="cyclePrizeIcon('${prize.id}')" title="Click to change icon"
+                                class="w-9 h-9 rounded-xl bg-crimson-950 border border-gold-500/50 flex items-center justify-center text-xl hover:scale-105 transition shrink-0 cursor-pointer">
+                                ${prize.icon}
+                            </button>
+                            <input type="text" value="${escapeHTML(prize.name)}"
+                                oninput="updatePrizeField('${prize.id}', 'name', this.value)"
+                                placeholder="Enter prize name..."
+                                class="flex-1 min-w-0 bg-crimson-950/90 border border-gold-500/40 rounded-xl px-2.5 py-1.5 text-sm font-bold text-gold-100 focus:outline-none focus:border-gold-300">
+                            <button onclick="deletePrizeItem('${prize.id}')" title="Delete Prize"
+                                class="w-7 h-7 rounded-lg text-red-300/80 hover:text-red-200 hover:bg-red-950/70 flex items-center justify-center text-xs transition shrink-0 cursor-pointer">
+                                ✕
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 text-xs pl-1">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-gold-300/90">Weight:</span>
+                                <input type="number" min="0" max="9999" step="1" value="${prize.weight}"
+                                    onchange="updatePrizeField('${prize.id}', 'weight', this.value)"
+                                    class="w-16 bg-crimson-950 border border-gold-500/50 rounded-lg px-2 py-1 text-center font-mono font-bold text-gold-200 focus:outline-none focus:border-gold-300">
+                                <span class="px-2 py-0.5 rounded-md bg-gold-500/20 text-gold-300 font-mono font-bold">
+                                    ${actualPct}%
+                                </span>
+                            </div>
+
+                            ${state.useStockLimit ? `
+                                <div class="flex items-center gap-1">
+                                    <span class="text-gold-300/80">Qty:</span>
+                                    <input type="number" min="0" max="999" value="${prize.stock}"
+                                        onchange="updatePrizeField('${prize.id}', 'stock', this.value)"
+                                        class="w-12 bg-crimson-950 border border-gold-500/50 rounded-lg px-1.5 py-1 text-center font-mono text-gold-100 focus:outline-none">
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addNewPrizeItem() {
+            if (state.isDrawing) return;
+            const randomIcon = EMOJI_PRESETS[state.prizes.length % EMOJI_PRESETS.length];
+            const newPrize = {
+                id: 'kp_' + Date.now(),
+                icon: randomIcon,
+                name: `Surprise Gift #${state.prizes.length + 1}`,
+                weight: 10,
+                stock: 5
+            };
+            state.prizes.push(newPrize);
+            renderAll();
+            showToast(`✨ Added "${newPrize.name}"`);
+
+            const container = document.getElementById('prize-list-editor');
+            setTimeout(() => { container.scrollTop = container.scrollHeight; }, 50);
+        }
+
+        function updatePrizeField(id, field, value) {
+            const target = state.prizes.find(p => p.id === id);
+            if (!target) return;
+
+            if (field === 'name') {
+                target.name = value;
+            } else if (field === 'weight') {
+                const num = Math.max(0, parseFloat(value) || 0);
+                target.weight = num;
+                renderPrizeEditorList();
+            } else if (field === 'stock') {
+                const num = Math.max(0, parseInt(value, 10) || 0);
+                target.stock = num;
+                renderPrizeEditorList();
+            }
+        }
+
+        function cyclePrizeIcon(id) {
+            const target = state.prizes.find(p => p.id === id);
+            if (!target) return;
+            const currentIdx = EMOJI_PRESETS.indexOf(target.icon);
+            const nextIdx = (currentIdx + 1) % EMOJI_PRESETS.length;
+            target.icon = EMOJI_PRESETS[nextIdx];
+            renderPrizeEditorList();
+        }
+
+        function deletePrizeItem(id) {
+            if (state.isDrawing) return;
+            if (state.prizes.length <= 1) {
+                showToast('⚠️ Keep at least one prize!');
+                return;
+            }
+            state.prizes = state.prizes.filter(p => p.id !== id);
+            renderAll();
+            showToast('🗑️ Prize removed');
+        }
+
+        function toggleStockMode() {
+            state.useStockLimit = document.getElementById('use-stock-checkbox').checked;
+            renderAll();
+            showToast(state.useStockLimit ? '📦 Stock limit enabled' : '♾️ Unlimited stock (pure probability)');
+        }
+
+        function renderHistoryList() {
+            const listEl = document.getElementById('history-list');
+            document.getElementById('total-draws-badge').textContent = state.history.length;
+
+            if (state.history.length === 0) {
+                listEl.innerHTML = `
+                    <div id="empty-history-msg" class="text-center text-gold-200/40 text-sm py-12 font-kid">
+                        No prizes drawn yet.<br>Drag the hand into the box!
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = state.history.map(item => `
+                <div class="flex items-center justify-between gap-2 bg-crimson-900/70 border border-gold-500/35 rounded-2xl px-3.5 py-2.5 transition hover:border-gold-400/60">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="text-xs font-mono text-gold-400/80 shrink-0">#${item.drawNumber}</span>
+                        <span class="text-xl shrink-0">${item.icon}</span>
+                        <span class="font-kid font-bold text-sm text-gold-100 truncate">${escapeHTML(item.prizeName)}</span>
+                    </div>
+                    <span class="text-[11px] text-gold-200/50 font-mono shrink-0">${item.timestamp}</span>
+                </div>
+            `).join('');
+        }
+
+        function clearHistoryLog() {
+            if (state.isDrawing) return;
+            state.history = [];
+            resetStageForNextKid();
+            renderHistoryList();
+            showToast('🧹 Winners board cleared');
+        }
+
+        function confirmResetDefaultPrizes() {
+            if (state.isDrawing) return;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function executeResetDefaultPrizes() {
+            state.prizes = JSON.parse(JSON.stringify(DEFAULT_KID_PRIZES));
+            closeConfirmModal();
+            renderAll();
+            showToast('🎪 Restored default classroom prizes!');
+        }
+
+        /**
+         * ==========================================
+         * 7. UTILITY FUNCTIONS
+         * ==========================================
+         */
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'px-5 py-2.5 rounded-full bg-crimson-900/95 border border-gold-400 text-gold-100 text-xs sm:text-sm font-medium shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0';
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Initialize on Window Load
+        window.onload = function () {
+            resizeStageCanvas();
+            renderAll();
+            animateFxParticles();
+            requestAnimationFrame(renderInteractiveStage);
+        };
+    </script>
+</body>
+</html>
